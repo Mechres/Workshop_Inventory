@@ -1,4 +1,5 @@
 # Workshop Inventory Management System
+<img width="958" height="404" alt="Screenshot" src="https://github.com/user-attachments/assets/ad315499-778e-458a-bb4d-ae4e2c29309d" />
 
 A sleek, dark-themed web application for tracking electronic components, tools, and workshop materials. Built with Python and Flask, it provides an efficient way to manage inventory across multiple rooms and locations.
 
