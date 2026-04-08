@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Inventory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand-block">
+                <h1><a href="{{ url_for('index') }}">Workshop Inventory</a></h1>
+                <p class="brand-subtitle">Track parts, tools, and materials across your workspace.</p>
+            </div>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('add_item') }}" class="btn btn-primary">+ Add Item</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flashes" role="status" aria-live="polite">
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Workshop Inventory System</p>
+        </div>
+    </footer>
+</body>
+</html>

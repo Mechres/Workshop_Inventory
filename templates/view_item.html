@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-shell">
+    <div class="view-header">
+        <div class="page-heading">
+            <h2>{{ item.name }}</h2>
+            <p>Item details, metadata, and technical notes.</p>
+        </div>
+        <div class="header-actions">
+            <a href="{{ url_for('edit_item', id=item.id) }}" class="btn btn-secondary">Edit Item</a>
+            <a href="{{ url_for('index') }}" class="btn btn-ghost">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="view-content panel">
+        <div class="view-image-section media-panel">
+            {% if item.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="{{ item.name }}" class="full-image">
+            {% else %}
+            <div class="no-image-placeholder-large">No Image Available</div>
+            {% endif %}
+        </div>
+
+        <div class="view-details-section">
+            <div class="detail-card">
+                <h3>Core Info</h3>
+                <dl class="detail-list">
+                    <dt>Category</dt>
+                    <dd>{{ item.category }}</dd>
+                    <dt>Quantity</dt>
+                    <dd>{{ item.quantity }}</dd>
+                    <dt>Room</dt>
+                    <dd>{{ item.room or 'Workshop' }}</dd>
+                    <dt>Location</dt>
+                    <dd>{{ item.location }}</dd>
+                </dl>
+            </div>
+
+            {% if item.manufacturer or item.package_type or item.datasheet_url %}
+            <div class="detail-card">
+                <h3>Specialized Details</h3>
+                <dl class="detail-list">
+                    {% if item.manufacturer %}
+                    <dt>Manufacturer</dt>
+                    <dd>{{ item.manufacturer }}</dd>
+                    {% endif %}
+                    {% if item.package_type %}
+                    <dt>Package Type</dt>
+                    <dd>{{ item.package_type }}</dd>
+                    {% endif %}
+                    {% if item.datasheet_url %}
+                    <dt>Datasheet</dt>
+                    <dd><a href="{{ item.datasheet_url }}" target="_blank" rel="noopener noreferrer">Open link</a></dd>
+                    {% endif %}
+                </dl>
+            </div>
+            {% endif %}
+
+            <div class="detail-card full-width">
+                <h3>Specifications & Notes</h3>
+                <div class="notes-content">
+                    {% if item.specs_notes %}
+                    {{ item.specs_notes | replace('\n', '<br>') | safe }}
+                    {% else %}
+                    <p class="muted">No additional notes provided.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="metadata">
+                <small>Added on: {{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                <small>Last updated: {{ item.updated_at.strftime('%Y-%m-%d %H:%M') }}</small>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-shell">
+    <div class="page-heading">
+        <h2>Add New Item</h2>
+        <p>Create a new inventory record with optional technical details and image.</p>
+    </div>
+
+    <div class="form-container">
+        <form action="{{ url_for('add_item') }}" method="post" enctype="multipart/form-data">
+            <div class="form-section">
+                <h3>Basic Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Item Name*</label>
+                        <input type="text" id="name" name="name" required placeholder="e.g. NE555P, Soldering Iron">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category*</label>
+                        <input type="text" id="category" name="category" required placeholder="e.g. IC, Tool, Cable">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" name="quantity" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="room">Room</label>
+                        <input type="text" id="room" name="room" placeholder="e.g. Room 1, Workshop" value="Workshop">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location*</label>
+                        <input type="text" id="location" name="location" required placeholder="e.g. Drawer A1, Top Shelf">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Specialized Details (Optional)</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="manufacturer">Manufacturer</label>
+                        <input type="text" id="manufacturer" name="manufacturer" placeholder="e.g. TI, Nichicon">
+                    </div>
+                    <div class="form-group">
+                        <label for="package_type">Package Type</label>
+                        <input type="text" id="package_type" name="package_type" placeholder="e.g. DIP-8, TO-220">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="datasheet_url">Datasheet URL</label>
+                    <input type="url" id="datasheet_url" name="datasheet_url" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Notes & Media</h3>
+                <div class="form-group">
+                    <label for="specs_notes">Specifications & Notes</label>
+                    <textarea id="specs_notes" name="specs_notes" rows="5" placeholder="Enter any additional details here..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="image">Item Image</label>
+                    <input type="file" id="image" name="image" accept="image/*">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Item</button>
+                <a href="{{ url_for('index') }}" class="btn btn-ghost">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

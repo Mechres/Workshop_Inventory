@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-shell">
+    <div class="page-heading">
+        <h2>Inventory Dashboard{% if current_room %} - {{ current_room }}{% endif %}</h2>
+        <p>Search and filter your workshop inventory quickly.</p>
+    </div>
+
+    <div class="panel dashboard-controls">
+        <div class="header-top">
+            <div class="room-tabs" role="tablist" aria-label="Room filters">
+                <a href="{{ url_for('index', category=current_category, q=query) }}" class="chip {% if not current_room %}active{% endif %}">All Rooms</a>
+                {% for room in rooms %}
+                <a href="{{ url_for('index', room=room, category=current_category, q=query) }}" class="chip {% if current_room == room %}active{% endif %}">{{ room }}</a>
+                {% endfor %}
+            </div>
+            <div class="excel-actions">
+                <a href="{{ url_for('export_excel') }}" class="btn btn-secondary">Export Excel</a>
+                <form action="{{ url_for('import_excel') }}" method="post" enctype="multipart/form-data" class="import-form">
+                    <input type="file" name="excel_file" id="excel_file" accept=".xlsx, .xls" onchange="this.form.submit()" class="sr-only">
+                    <label for="excel_file" class="btn btn-secondary">Import Excel</label>
+                </form>
+            </div>
+        </div>
+        <form action="{{ url_for('index') }}" method="get" class="search-form">
+            <input type="hidden" name="room" value="{{ current_room }}">
+            <label for="search-q" class="sr-only">Search items</label>
+            <input id="search-q" type="text" name="q" placeholder="Search items, locations, notes..." value="{{ query }}">
+            <label for="search-category" class="sr-only">Filter by category</label>
+            <select id="search-category" name="category" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {% if current_category == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+            {% if query or current_category or current_room %}
+            <a href="{{ url_for('index') }}" class="btn btn-ghost">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if items %}
+    <div class="panel table-panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Location</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td class="thumb-cell">
+                            {% if item.image_filename %}
+                            <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="{{ item.name }}" class="thumbnail">
+                            {% else %}
+                            <div class="no-image-placeholder">No image</div>
+                            {% endif %}
+                        </td>
+                        <td><strong><a href="{{ url_for('view_item', id=item.id) }}">{{ item.name }}</a></strong></td>
+                        <td>{{ item.category }}</td>
+                        <td class="qty-cell">{{ item.quantity }}</td>
+                        <td>{{ item.location }}</td>
+                        <td class="action-cell">
+                            <a href="{{ url_for('edit_item', id=item.id) }}" class="btn btn-small btn-secondary">Edit</a>
+                            <a href="{{ url_for('delete_item', id=item.id) }}" class="btn btn-small btn-danger" onclick="return confirm('Delete this item?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="panel empty-state">
+        <p>No items found.</p>
+        <a href="{{ url_for('add_item') }}" class="btn btn-primary">Add your first item</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
